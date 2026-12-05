@@ -1,0 +1,6 @@
+# Render Lane B (render.py) — Python dependencies.
+# Derived from the actual imports in render.py (2026-12-05).
+# render.py also shells out to the ffmpeg/ffprobe system binaries.
+
+numpy>=1.26
+Pillow>=10.0

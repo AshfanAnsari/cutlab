@@ -1,0 +1,21 @@
+# CutLab server worker — Python dependencies.
+# Derived from an AST scan of the actual imports in server/*.py
+# (2026-12-05). System binaries the code shells out to — ffmpeg and
+# ffprobe — are NOT pip packages; install them from the OS (see
+# server/Dockerfile, which does exactly that).
+#
+# One import is deliberately absent: `dynamic_credentials` is the
+# credential-proxy module supplied by the deployment environment
+# (see worker.py's header) — it is not published anywhere and is
+# provided out-of-band on the worker host.
+
+numpy>=1.26
+Pillow>=10.0            # PIL — proxies and render stills
+opencv-python-headless>=4.8   # cv2 — track_job.py analysis
+faster-whisper>=1.0     # transcribe_job.py (pulls ctranslate2)
+librosa>=0.10           # beats_helper.py (pulls scipy/soundfile)
+
+# Optional — vocal separation (server/separate_job.py):
+# demucs is a ~2 GB install (with torch) and the job degrades honestly
+# without it, so it is not part of the core manifest:
+#   pip install demucs
