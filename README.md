@@ -105,23 +105,47 @@ npm run dev        # http://localhost:5173
 
 On Windows, `run-locally.bat` does the same in one double-click.
 
-**Full stack (cloud projects, MCP, renders):**
+**Full stack (cloud projects, MCP, renders) — quickstart:**
 
-1. Create a Supabase project and run the migrations in `supabase/`
-   (schema, storage policies, then the phase/jobs/commands upgrades).
-2. Deploy the two edge functions in `supabase/functions/`
-   (`cutlab-mcp`, `cutlab-account`) — see
-   `supabase/functions/cutlab-mcp/DEPLOY.md`. Set the secrets from
-   `.env.example`; the service-role key lives **only** here and on the
-   worker, never in the client.
-3. Point the client at your project (`SUPABASE_URL` +
-   the *publishable* key in `src/services/supabase.ts` — that key is
-   public by design; row-level security does the guarding).
-4. Run a worker: `server/worker.py` with the same env (see
-   `DEPLOYMENT.md`). Originals stay on your machine; the relay carries
+```bash
+git clone https://github.com/AshfanAnsari/cutlab && cd cutlab
+cp .env.example .env   # fill in SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY
+```
+
+1. **Database.** Create a Supabase project (hosted, or local via
+   `supabase start` with the Supabase CLI), then apply the SQL files in
+   `supabase/` in this order (the order the filenames imply — base
+   schema first, then each upgrade):
+   `migration.sql`, `storage-policies.sql`, `phase1-migration.sql`,
+   `jobs-v2-migration.sql`, `jobs-v3-migration.sql`,
+   `jobs-v4-migration.sql`, `commands-migration.sql`,
+   `analytics-migration.sql`, `feedback-migration.sql`,
+   `mcp-upgrade-migration.sql`.
+   Hosted: paste each into the dashboard SQL editor. Local:
+   `for f in <the files above, in order>; do psql "$LOCAL_DB_URL" -f supabase/$f; done`
+2. **Edge functions.** `supabase link --project-ref <your-ref>`, then
+   `supabase functions deploy cutlab-mcp cutlab-account` (details:
+   `supabase/functions/cutlab-mcp/DEPLOY.md`). Set the function secrets
+   from `.env.example`; the service-role key lives **only** here and on
+   the worker, never in the client.
+3. **Client.** Point the editor at your project (`SUPABASE_URL` + the
+   *publishable* key in `src/services/supabase.ts` — that key is public
+   by design; row-level security does the guarding), then
+   `npm install && npm run dev`.
+4. **Worker.** With Docker: `docker build -t cutlab-worker server/`
+   then `docker run --env-file .env cutlab-worker`. Natively: install
+   ffmpeg, `pip install -r server/requirements.txt`, then
+   `python3 server/worker.py` (see `DEPLOYMENT.md`). One honest
+   caveat: the worker imports `dynamic_credentials`, the deployment
+   environment's credential-proxy module — it is provided out-of-band
+   on the worker host (the Dockerfile shows the mount), it is not a
+   pip package. Originals stay on your machine; the relay carries
    proxies and job payloads.
 
 An example project ships in `examples/karina.cutlab.json`.
+
+**Verify a fresh checkout** (what CI runs): `npm ci`, `npm run lint`,
+`npx tsc -b`, `npm test`, `npm run build`.
 
 ## Architecture in one paragraph
 
