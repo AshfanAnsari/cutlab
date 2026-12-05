@@ -36,7 +36,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { validateProject } from '../supabase/functions/cutlab-mcp/schema';
 import {
   applyEditOps, appendEditLog, buildEmptyProject,
-  type EditOp, type Project,
+  type EditOp,
 } from '../supabase/functions/cutlab-mcp/ops';
 import { applyEditOps as applyLiveOps } from '../src/services/editOps';
 

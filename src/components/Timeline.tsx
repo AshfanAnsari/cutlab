@@ -247,7 +247,7 @@ export default function Timeline({ audioFocus = false }: { audioFocus?: boolean 
           (c as TextClip).dur = d.orig.dur - (ns - d.orig.start);
           c.start = ns;
         } else {
-          c.dur; // no-op keep TS happy
+          void c.dur; // no-op keep TS happy
           (c as TextClip).dur = Math.max(frame, qFrame(snap(d.orig.start + d.orig.dur + dx) - d.orig.start, fps));
         }
       } else {

@@ -1,1 +1,1 @@
-{"$schema":"./node_modules/oxlint/configuration_schema.json","categories":{"correctness":"error"},"ignorePatterns":["dist","node_modules"],"plugins":["react","typescript"]}
+{"$schema":"./node_modules/oxlint/configuration_schema.json","categories":{"correctness":"error","perf":"warn","suspicious":"warn"},"ignorePatterns":["dist","node_modules"],"plugins":["typescript"]}
