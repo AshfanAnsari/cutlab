@@ -17,16 +17,6 @@ export interface PromptEditPayload {
   tokenHash?: string;
 }
 
-export interface PromptEditResult {
-  /** LLM's one-paragraph account of what it changed (headline only — the
-   *  Prompt tab's rows come from a client-side diff). */
-  summary: string;
-  /** Storage path of the revised project JSON (users/<uid>/jobs/<id>/output/revised.json). */
-  revised: string;
-  /** Which LLM lane served the job (freellmapi / nvidia), for the log. */
-  lane?: string;
-}
-
 export interface ReplicatePayload {
   version: 1;
   type: 'replicate_analyse';

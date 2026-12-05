@@ -5,10 +5,6 @@ export function qFrame(t: number, fps: number): number {
   return Math.round(t * fps) / fps;
 }
 
-export function toFrames(t: number, fps: number): number {
-  return Math.round(t * fps);
-}
-
 export function fmtTime(t: number, fps: number): string {
   const neg = t < 0;
   const a = Math.abs(t);
@@ -17,10 +13,6 @@ export function fmtTime(t: number, fps: number): string {
   const f = Math.floor((a - Math.floor(a)) * fps + 1e-6);
   const p = (n: number) => String(n).padStart(2, '0');
   return `${neg ? '-' : ''}${p(m)}:${p(s)}:${p(f)}`;
-}
-
-export function fmtSecs(t: number): string {
-  return t.toFixed(2) + 's';
 }
 
 /** The ONE shared formatter for wall-clock timestamps in lists (render

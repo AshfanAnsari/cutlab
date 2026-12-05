@@ -41,7 +41,4 @@ export function bandsOf(clip: { eqBands?: EqBand[]; eqLow?: number; eqMid?: numb
   return defaultEqBands();
 }
 
-export function eqActive(clip: { eqBands?: EqBand[]; eqLow?: number; eqMid?: number; eqHigh?: number }): boolean {
-  if (clip.eqBands) return clip.eqBands.some((b) => Math.abs(b.gain) > 0.01);
-  return !!(clip.eqLow || clip.eqMid || clip.eqHigh);
-}
+

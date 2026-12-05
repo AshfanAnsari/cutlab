@@ -142,17 +142,6 @@ export function pickRuntimeUrl(rt: MediaRuntime): string {
   return previewQuality === 'original' ? rt.url : (rt.proxyUrl ?? rt.url);
 }
 
-/** R7 (UI redesign W2): like pickRuntimeUrl, but also reports whether the
- *  user asked for a proxy-grade source while none exists yet — the stage
- *  silently serves the original in that case, and the viewer strip shows
- *  a badge so the fallback is never invisible. */
-export function pickRuntimeUrlInfo(rt: MediaRuntime): { url: string; fellBack: boolean } {
-  return {
-    url: pickRuntimeUrl(rt),
-    fellBack: previewQuality !== 'original' && !rt.proxyUrl,
-  };
-}
-
 /** Find a stored record for a project media entry: by id, else by file name. */
 export function findStoredFor(all: StoredMedia[], mediaId: string, src: string): StoredMedia | undefined {
   return all.find((r) => r.meta.id === mediaId) ?? all.find((r) => r.meta.src === src);

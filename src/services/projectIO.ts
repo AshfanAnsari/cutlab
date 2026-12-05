@@ -356,18 +356,6 @@ function normalizeClip(kind: Track['kind'], c: Record<string, unknown>, uid: (p:
   return vc;
 }
 
-/** Recompute media durations/dimensions in the project from what mediaStore knows. */
-export function syncMediaMeta(p: Project, known: Map<string, StoredMedia>): Project {
-  return {
-    ...p,
-    media: p.media.map((m) => {
-      const rec = known.get(m.id) ?? [...known.values()].find((r) => r.meta.src === m.src);
-      if (!rec) return m;
-      return { ...m, duration: rec.meta.duration ?? m.duration, width: rec.meta.width ?? m.width, height: rec.meta.height ?? m.height };
-    }),
-  };
-}
-
 export function downloadBlob(blob: Blob, filename: string) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);

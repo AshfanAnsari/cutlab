@@ -125,12 +125,4 @@ export async function storageList(prefix: string, limit = 1000): Promise<Storage
   return (await res.json()) as StorageEntry[];
 }
 
-/** Delete objects from the relay bucket (test cleanup / job hygiene). */
-export async function storageRemove(paths: string[]): Promise<void> {
-  if (!paths.length) return;
-  await sb(`/storage/v1/object/${RELAY_BUCKET}`, {
-    method: 'DELETE',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prefixes: paths }),
-  });
-}
+

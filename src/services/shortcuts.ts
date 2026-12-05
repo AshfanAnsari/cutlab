@@ -293,9 +293,4 @@ export function dispatchShortcut(e: KeyboardEvent): boolean {
   return false;
 }
 
-// Back-compat display list (derived from the registry).
-export interface ShortcutDef { keys: string; action: string }
-export const SHORTCUTS: ShortcutDef[] = SHORTCUT_ACTIONS.map((a) => ({
-  keys: a.defaults.map(displayCombo).join(' / '),
-  action: a.label,
-}));
+

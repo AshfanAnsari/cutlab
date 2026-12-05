@@ -92,8 +92,6 @@ export const EDIT_OPS = [
   'set_eq', 'set_denoise', 'set_voice_fx', 'set_audio_bus',
 ] as const;
 
-export type EditOpName = (typeof EDIT_OPS)[number];
-
 /** Ops refused outright: their job is mutating the media registry, which
  *  the media-registry law reserves for the media tools / the UI bin. */
 const MEDIA_REGISTRY_OPS = new Set([

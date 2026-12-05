@@ -90,10 +90,6 @@ export function useControl(): ControlState {
   );
 }
 
-export function getControlState(): ControlState {
-  return ctl;
-}
-
 // ---------------------------------------------------------------------------
 // The Phase-1 gate: who may run live control at all. Pure in (session,
 // ownerUid) so the harness can walk the whole matrix; controlAllowed()
