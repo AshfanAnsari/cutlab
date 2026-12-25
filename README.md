@@ -1,5 +1,9 @@
 # CutLab
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![MCP tools](https://img.shields.io/badge/MCP-96%2B%20tools-blue.svg)](public/mcp-docs.html)
+[![TypeScript](https://img.shields.io/badge/TypeScript-React-3178c6.svg)](package.json)
+
 **A video editor with 100% MCP.**
 **100% of the engine is agent-callable — zero UI-only features.**
 
@@ -188,3 +192,7 @@ examples/       an acceptance project as CutLab JSON
 Built by [Ashfan Ansari](https://github.com/AshfanAnsari) with a crew of
 AI agents — which is rather the point. If an agent-callable video editor
 sounds useful, a ⭐ tells us people care.
+
+## License
+
+CutLab is open source under the [MIT License](LICENSE).
